@@ -2154,6 +2154,23 @@ html .mast .t .r{display:none}
   html .tok .tip{font-size:13px}
   html .grp{padding-bottom:40px}
 }
+
+/* ===== Desktop & laptop: translucent group cards with corner tags (replacing the braces) ===== */
+@media (min-width:821px){
+  html .line{gap:calc(var(--wsize)*.22)}
+  html .tokens{flex:0 1 auto;justify-content:center;gap:calc(var(--wsize)*.2)}
+  html .tok{width:calc(var(--wsize)*.6)}
+  html .grp{position:relative;isolation:isolate;padding:calc(var(--wsize)*.26) calc(var(--wsize)*.22) calc(var(--wsize)*.36);border-radius:calc(var(--wsize)*.24);border:1px solid rgba(46,42,28,.08)}
+  html .grp::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(90deg,var(--hire-grad));opacity:.10}
+  html .grp-toks{gap:calc(var(--wsize)*.2)}
+  html .brace{display:none}
+  html .glabel{top:0;left:auto;right:calc(var(--wsize)*.18);transform:translateY(-50%);font-size:clamp(10px,.78vw,13px);letter-spacing:.16em;line-height:1;padding:6px 12px 5px;border-radius:99px;background:var(--bg);border:1px solid rgba(46,42,28,.12);white-space:nowrap;text-align:left}
+  html .glabel small{display:none}
+  /* names under the icons, as on phones */
+  html .tok .tip{display:block;position:absolute;top:calc(100% + var(--wsize)*.07);bottom:auto;left:50%;transform:translateX(-50%);opacity:.5;font-family:var(--sans);font-size:clamp(10px,.82vw,14px);letter-spacing:.01em;text-transform:none;color:var(--ink2);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+  html .tok .tip .no{display:none}
+  html .tok:hover .tip,html .tok:focus-visible .tip{opacity:.9;transform:translateX(-50%)}
+}
 </style>
 <script>
 /* phones: stretch "Multipotentialite" to the width of the line beneath it */
