@@ -2171,6 +2171,42 @@ html .mast .t .r{display:none}
   html .tok .tip .no{display:none}
   html .tok:hover .tip,html .tok:focus-visible .tip{opacity:.9;transform:translateX(-50%)}
 }
+
+/* ===== Desktop & laptop: sleeker, lighter (Dec 2026) ===== */
+@media (min-width:821px){
+  html .home{--wsize:clamp(52px,5.4vw,104px)}
+  html .word{font-weight:400;letter-spacing:-.04em}
+  html .line{gap:calc(var(--wsize)*.42);width:auto;max-width:calc(100vw - 80px);justify-content:center;margin:0 auto}
+  html .tokens{gap:calc(var(--wsize)*.28)}
+  html .tok{width:calc(var(--wsize)*.56)}
+  html .grp{padding:calc(var(--wsize)*.3) calc(var(--wsize)*.32) calc(var(--wsize)*.42);border-radius:calc(var(--wsize)*.28);border-color:rgba(46,42,28,.06)}
+  html .grp::before{opacity:.06}
+  html .grp-toks{gap:calc(var(--wsize)*.34)}
+  html .glabel{font-size:clamp(9px,.62vw,11px);letter-spacing:.2em;padding:4px 10px 3px;border-color:rgba(46,42,28,.09)}
+  html .tok .tip{font-size:clamp(10px,.72vw,12px);top:calc(100% + var(--wsize)*.09)}
+  /* header: classic name, quieter lines */
+  html .mast{border-bottom-color:rgba(46,42,28,.09)}
+  html .mast .ava{width:40px;height:40px;font-size:12px}
+  html .mast .n{font-family:'Cardo','Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;letter-spacing:0}
+  html .mast .t{font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:6px}
+  html .mast .bio{font-size:13.5px;line-height:1.55;color:var(--muted);max-width:480px;text-wrap:balance}
+  html .mast .bio em{color:var(--ink2)}
+  html .hint{font-size:12px;opacity:.8}
+  html .hire{padding:12px 26px;font-size:14.5px}
+  html .foot nav{font-size:12.5px}
+}
+
+/* ===== Desktop: cards exactly as tall as in · sane, one size smaller overall ===== */
+@media (min-width:821px){
+  html .home{--wsize:clamp(64px,6.2vw,112px)}
+  html .line{align-items:center;gap:calc(var(--wsize)*.3)}
+  html .tokens{align-items:center;gap:calc(var(--wsize)*.2)}
+  html .grp{box-sizing:border-box;height:calc(var(--wsize)*.8);display:flex;align-items:flex-start;padding:calc(var(--wsize)*.15) calc(var(--wsize)*.3) 0;border-radius:calc(var(--wsize)*.2)}
+  html .grp-toks{gap:calc(var(--wsize)*.34);transform:none}
+  html .tok{width:calc(var(--wsize)*.34)}
+  html .tok .tip{top:calc(100% + var(--wsize)*.03);font-size:clamp(9px,calc(var(--wsize)*.115),12.5px)}
+  html .glabel{font-size:clamp(8.5px,calc(var(--wsize)*.1),11px);padding:3px 9px 2px;right:calc(var(--wsize)*.16)}
+}
 </style>
 <script>
 /* phones: stretch "Multipotentialite" to the width of the line beneath it */
