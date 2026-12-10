@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ECE9E1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Architects+Daughter&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Architects+Daughter&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ECE9E1; --ink:#2E2A1C; --ink2:#4A4535; --muted:#8C8676; --line:rgba(46,42,28,.14);
@@ -713,7 +713,7 @@ body .side .lbl{font-size:var(--t5)}
 </defs></svg>
 
 <header class="mast">
-  <div class="who"><button class="ava" data-go="about" aria-label="About Viswanathan Sridhar"><img src="/me.jpg" alt="" onerror="this.remove()">VS</button><div><button class="n" data-go="about">Viswanathan Sridhar</button><div class="t">Multipotentialite · Chennai</div></div></div>
+  <div class="who"><button class="ava" data-go="about" aria-label="About Viswanathan Sridhar"><img src="/me.jpg" alt="" onerror="this.remove()">VS</button><div><button class="n" data-go="about">Viswanathan Sridhar</button><div class="t"><span class="m">Multipotentialite</span><span class="dsk"> · Chennai</span><span class="r">Architect · Urbanist · Chennai</span></div></div></div>
   <p class="bio" id="intro"></p>
 </header>
 <div class="foot">
@@ -1859,7 +1859,7 @@ function renderHome(){
       const c=C.chapters[i], b=document.createElement("button");
       b.className="tok"; b.dataset.i=i; b.style.setProperty("--d",(0.15+i*0.09).toFixed(2)+"s");
       b.setAttribute("aria-label",`Chapter ${i+1}: ${c.label.replace(/<[^>]+>/g,"")}${g.name?" ("+g.name+")":""}`);
-      b.innerHTML=tokenSVG(c)+(liveFor(c.id).some(p=>p.status==="ongoing")?`<span class="live" title="Ongoing work"></span>`:"")+`<span class="tip">${String(i+1).padStart(2,"0")} · ${esc(c.label)}</span>`;
+      b.innerHTML=tokenSVG(c)+(liveFor(c.id).some(p=>p.status==="ongoing")?`<span class="live" title="Ongoing work"></span>`:"")+`<span class="tip"><span class="no">${String(i+1).padStart(2,"0")} · </span>${esc(c.label)}</span>`;
       b.addEventListener("click",()=>openChapter(i,b));
       row.appendChild(b);
     });
@@ -2125,6 +2125,54 @@ html .hire .arr{display:none}
   html .mast .bio{text-align:justify;text-align-last:center;text-wrap:wrap;hyphens:manual;-webkit-hyphens:manual;max-width:41ch}
 }
 @media (min-width:600px) and (max-width:820px){ html .mast .bio{max-width:42ch} }
+
+/* ===== Dec 2026 (2): elegant name, stacked titles, static icon labels on phones ===== */
+html .mast .t .r{display:none}
+@media (max-width:820px){
+  html .mast .ava{display:none}
+  html .mast .who{flex-direction:column;gap:0}
+  html .mast .who>div{display:flex;flex-direction:column;align-items:center;text-align:center}
+  html .mast .n{font-family:'Cardo','Instrument Serif',Georgia,serif;font-weight:400;font-size:32px;letter-spacing:0;line-height:1.05}
+  html .mast .t{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+  html .mast .t .dsk{display:none}
+  html .mast .t .m,html .mast .t .r{display:block;white-space:nowrap;font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;color:var(--muted);font-size:10px;line-height:1.2}
+  html .mast .t .r{margin-top:6px}
+  html .mast .bio{margin-top:10px}
+  html .home{box-sizing:border-box;height:100vh;height:100dvh}
+  /* every icon says what it is */
+  html .tok .tip{display:block;position:absolute;top:calc(100% + 7px);bottom:auto;left:50%;transform:translateX(-50%);opacity:1;font-family:var(--sans);font-size:10.5px;letter-spacing:.01em;text-transform:none;color:var(--ink2);opacity:.5;white-space:nowrap;pointer-events:none}
+  html .tok .tip .no{display:none}
+  html .grp{padding-bottom:30px}
+  html .grp-toks{gap:calc(var(--tg) + 12px)}
+}
+@media (max-width:820px) and (max-height:700px){
+  html .grp{padding-bottom:26px}
+}
+@media (min-width:600px) and (max-width:820px){
+  html .mast .n{font-size:40px}
+  html .mast .t .m,html .mast .t .r{font-size:12px}
+  html .tok .tip{font-size:13px}
+  html .grp{padding-bottom:40px}
+}
 </style>
+<script>
+/* phones: stretch "Multipotentialite" to the width of the line beneath it */
+(function(){function fit(){const m=document.querySelector('.mast .t .m'),r=document.querySelector('.mast .t .r');if(!m||!r)return;m.style.fontSize='';if(innerWidth>820)return;const tw=r.getBoundingClientRect().width;let fs=10;m.style.fontSize=fs+'px';while(m.getBoundingClientRect().width<tw&&fs<30){fs+=.25;m.style.fontSize=fs+'px'}m.style.fontSize=(fs-.25)+'px'}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);fit()})();
+</script>
+<script>
+/* phones/tablets: keep the hero between the header and Hire me, scaling it down if a screen is short */
+(function(){const home=document.getElementById('home');if(!home)return;
+function fitHero(){const line=home.querySelector('.line'),hint=home.querySelector('.hint'),mast=document.querySelector('.mast'),foot=document.querySelector('.foot');
+ if(!line||!mast||!foot)return; line.style.zoom='';home.style.paddingTop='';home.style.paddingBottom='';
+ if(innerWidth>820||document.body.classList.contains('open'))return;
+ const top=mast.getBoundingClientRect().bottom+18, bot=foot.getBoundingClientRect().top-18;
+ home.style.paddingTop=top+'px'; home.style.paddingBottom=(innerHeight-bot)+'px';
+ const need=line.offsetHeight+(hint?hint.offsetHeight+24:0), avail=bot-top;
+ if(need>avail) line.style.zoom=Math.max(.6,(avail-(hint?hint.offsetHeight+24:0))/line.offsetHeight).toFixed(3);
+}
+window.fitHero=fitHero;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(fitHero,50));
+addEventListener('resize',fitHero);setTimeout(fitHero,0);setTimeout(fitHero,1200);new MutationObserver(()=>setTimeout(fitHero,30)).observe(document.body,{attributes:true,attributeFilter:['class']})})();
+</script>
 </body>
 </html>
