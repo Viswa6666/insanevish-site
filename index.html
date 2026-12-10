@@ -1824,7 +1824,7 @@ function chapterHTML(c,i){
 function aboutHTML(){
   const a=C.about;
   return `<div class="ch-no">About</div><h2 class="ch-title">${T(a.title)}</h2>
-  <figure class="polaroid"><div class="pic"><img src="/me-candid.jpg" alt="Viswanathan Sridhar at work" onerror="this.remove()">Your photo<br>goes here</div><figcaption>${T(a.caption||"Me, somewhere in Chennai")}</figcaption></figure>
+  <figure class="polaroid"><div class="pic"><img src="/me-candid.jpg" alt="Viswanathan Sridhar at work" onerror="${CLEAN?"this.closest('.polaroid').remove()":"this.remove()"}">${CLEAN?"":"Your photo<br>goes here"}</div><figcaption>${T(a.caption||"Me, somewhere in Chennai")}</figcaption></figure>
   <div class="intent"><span class="k">In short</span><q>${T(a.short)}</q></div>
   ${a.facts?`<div class="facts">${a.facts.map(f=>`<div class="fact"><span class="k">${T(f[0])}</span><span>${T(f[1])}</span></div>`).join("")}</div>`:""}
   <div class="sec-h"><i></i>The many hats</div><div class="hats">${a.hats.map(x=>`<span>${T(x)}</span>`).join("")}</div>
