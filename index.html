@@ -2048,5 +2048,40 @@ fetch("/api/public/site",{credentials:"omit"}).then(r=>r.ok?r.json():null).then(
 }).catch(()=>{});
 })();
 </script>
+<style id="layout-2026-12">
+/* ===== Phone + tablet-portrait hero, Dec 2026: one compact, centred composition ===== */
+@media (max-width:820px){
+  html .home{--wsize:50px;--tw:36px;--tg:18px;align-items:center;padding:150px 24px 118px}
+  html .line{width:auto;max-width:100%;gap:10px}
+  html .word{font-size:var(--wsize)}
+  html .tokens{gap:20px;padding:6px 0 4px}
+  html .grp{display:grid;grid-template-columns:calc(var(--tw)*3 + var(--tg)*2) 12px auto;column-gap:12px;align-items:center;padding-right:0}
+  html .grp-toks{gap:var(--tg);padding-left:0}
+  html .tok{width:var(--tw)}
+  html .brace{position:static;top:auto;bottom:auto;left:auto;right:auto;width:12px;height:calc(var(--tw) + 12px)}
+  html .brace svg{width:12px;height:100%}
+  html .glabel{position:static;top:auto;left:auto;right:auto;width:auto;transform:rotate(-1deg);font-size:11px;letter-spacing:.14em;text-align:left;white-space:nowrap}
+  html .glabel small{display:block;font-size:10px;letter-spacing:.02em;white-space:normal;max-width:12ch;line-height:1.15;margin-top:3px;opacity:.75}
+  html .hint{margin-top:26px;font-size:9px;letter-spacing:.14em}
+  html .mast .bio{text-wrap:balance}
+  html .glabel{margin-left:-2px}
+}
+@media (max-width:820px) and (max-height:700px){
+  html .home{--wsize:44px;--tw:32px;--tg:16px;padding:112px 24px 104px}
+  html .tokens{gap:16px}
+}
+@media (min-width:600px) and (max-width:820px){
+  html .home{--wsize:84px;--tw:56px;--tg:28px;padding:200px 40px 150px}
+  html .tokens{gap:34px}
+  html .grp{column-gap:18px;grid-template-columns:calc(var(--tw)*3 + var(--tg)*2) 16px auto}
+  html .brace{width:16px} html .brace svg{width:16px}
+  html .glabel{font-size:15px}
+  html .hint{font-size:11px;margin-top:36px}
+  html .mast .n{font-size:22px} html .mast .t{font-size:10.5px} html .mast .bio{font-size:13.5px;max-width:52ch}
+  html .hire{padding:11px 22px;font-size:15px}
+  html .foot nav{font-size:10.5px}
+}
+
+</style>
 </body>
 </html>
